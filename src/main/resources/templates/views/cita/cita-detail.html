@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head (#{msg.cita-detail.title})"></head>
+<body class="d-flex flex-column h-100">
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1>
+            <span th:text="#{msg.cita-detail.title}"></span>:
+            <span th:text="${cita.codigo}"></span>
+        </h1>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <!-- Datos de la cita -->
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.cita-detail.section.citaData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.cita-detail.field.id}"></dt>
+                <dd class="col-sm-9" th:text="${cita.idCita}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.cita-detail.field.codigo}"></dt>
+                <dd class="col-sm-9" th:text="${cita.codigo}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.cita-detail.field.fechaHora}"></dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(cita.fechaHora, 'yyyy-MM-dd HH:mm')}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.cita-detail.field.tipoPrueba}"></dt>
+                <dd class="col-sm-9" th:text="${cita.tipoPrueba}"></dd>
+            </dl>
+        </div>
+
+        <!-- Datos del médico -->
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.cita-detail.section.medico}">Médico</h2>
+
+            <div th:if="${cita.medicoId == null}"
+                 class="alert alert-info"
+                 th:text="#{msg.cita-detail.medico.empty}">
+                Esta cita no tiene médico asignado.
+            </div>
+
+            <div th:if="${cita.medicoId != null}">
+                <dl class="row">
+                    <dt class="col-sm-3" th:text="#{msg.cita-detail.field.medicoId}"></dt>
+                    <dd class="col-sm-9" th:text="${cita.medicoId}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.cita-detail.field.medicoNombre}"></dt>
+                    <dd class="col-sm-9" th:text="${cita.medicoNombre + ' ' + cita.medicoApellidos}"></dd>
+                </dl>
+
+                <a class="btn btn-sm btn-outline-primary me-2"
+                   th:href="@{/medicos/detail(id=${cita.medicoId})}"
+                   th:text="#{msg.cita-detail.medico.viewDetail}"></a>
+            </div>
+        </div>
+
+        <!-- Botón volver -->
+        <div class="mt-4">
+            <a class="btn btn-secondary" th:href="@{/citas}" th:text="#{msg.cita-detail.action.back}"></a>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

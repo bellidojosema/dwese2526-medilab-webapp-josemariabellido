@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head (#{msg.medico.detail.title})}"></head>
+<body class="d-flex flex-column h-100">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1 th:text="${medico.nombre + ' ' + medico.apellidos}"></h1>
+
+        <dl class="row mt-3">
+            <dt class="col-sm-4" th:text="#{msg.medico.field.email}">Email</dt>
+            <dd class="col-sm-8" th:text="${medico.email}"></dd>
+
+            <dt class="col-sm-4" th:text="#{msg.medico.field.telefono}">Teléfono</dt>
+            <dd class="col-sm-8" th:text="${medico.telefono}"></dd>
+
+            <dt class="col-sm-4" th:text="#{msg.medico.field.dni}">DNI</dt>
+            <dd class="col-sm-8" th:text="${medico.dni}"></dd>
+
+            <dt class="col-sm-4" th:text="#{msg.medico.field.fechaNacimiento}">Fecha nacimiento</dt>
+            <dd class="col-sm-8" th:text="${medico.fechaNacimiento}"></dd>
+
+            <dt class="col-sm-4" th:text="#{msg.medico.field.direccion}">Dirección</dt>
+            <dd class="col-sm-8"
+                th:text="${medico.direccion + ', ' + medico.localidad + ' (' + medico.provincia + ')'}">
+            </dd>
+
+            <dt class="col-sm-4" th:text="#{msg.medico.field.activo}">Activo</dt>
+            <dd class="col-sm-8" th:text="${medico.activo} ? #{msg.boolean.yes} : #{msg.boolean.no}"></dd>
+        </dl>
+
+        <a th:href="@{/medicos}" class="btn btn-secondary mt-3" th:text="#{msg.btn.back}">Volver al listado</a>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+
+</body>
+</html>

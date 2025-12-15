@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head (#{msg.medico.form.title})}"></head>
+<body class="d-flex flex-column h-100">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1 th:text="${medico.idUsuario == null} ? #{msg.medico.form.new} : #{msg.medico.form.edit}"></h1>
+
+        <!-- FORMULARIO UNIFICADO -->
+        <form th:action="${medico.idUsuario == null} ? @{/medicos/insert} : @{/medicos/update}"
+              th:object="${medico}" method="post">
+
+            <!-- Solo mostrar idUsuario si es edición -->
+            <input type="hidden" th:if="${medico.idUsuario != null}" th:field="*{idUsuario}" />
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.nombre}"></label>
+                <input type="text" th:field="*{nombre}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.apellidos}"></label>
+                <input type="text" th:field="*{apellidos}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.email}"></label>
+                <input type="email" th:field="*{email}" class="form-control"/>
+            </div>
+
+            <div class="mb-3" th:if="${medico.idUsuario == null}">
+                <label th:text="#{msg.medico.field.contrasena}"></label>
+                <input type="password" th:field="*{contrasena}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.telefono}"></label>
+                <input type="text" th:field="*{telefono}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.dni}"></label>
+                <input type="text" th:field="*{dni}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.fechaNacimiento}"></label>
+                <input type="date" th:field="*{fechaNacimiento}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.direccion}"></label>
+                <input type="text" th:field="*{direccion}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.localidad}"></label>
+                <input type="text" th:field="*{localidad}" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <label th:text="#{msg.medico.field.provincia}"></label>
+                <input type="text" th:field="*{provincia}" class="form-control"/>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" th:field="*{activo}">
+                <label class="form-check-label" th:text="#{msg.medico.field.activo}"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" th:text="#{msg.btn.guardar}"></button>
+            <a th:href="@{/medicos}" class="btn btn-secondary" th:text="#{msg.btn.volver}"></a>
+
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+
+</body>
+</html>
