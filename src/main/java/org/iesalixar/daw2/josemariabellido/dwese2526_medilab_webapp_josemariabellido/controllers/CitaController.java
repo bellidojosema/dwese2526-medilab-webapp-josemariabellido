@@ -1,16 +1,19 @@
 package org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.controllers;
 
 import jakarta.validation.Valid;
-import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.daos.CitaDAO;
-import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.daos.MedicoDAO;
 import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.dtos.*;
-import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.entities.Cita;
-import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.entities.Medico;
-import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.mappers.CitaMapper;
+import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.exceptions.DuplicateResourceException;
+import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.exceptions.ResourceNotFoundException;
+import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.services.CitaService;
+import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.services.MedicoService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -27,213 +30,198 @@ public class CitaController {
     private static final Logger logger = LoggerFactory.getLogger(CitaController.class);
 
     @Autowired
-    private CitaDAO citaDAO;
+    private CitaService citaService;
 
     @Autowired
-    private MedicoDAO medicoDAO;
+    private MedicoService medicoService;
 
     @Autowired
     private MessageSource messageSource;
 
-    // --------------------- Listado ---------------------
-    @GetMapping
-    public String listCitas(@RequestParam(name = "page", defaultValue = "0") int page,
-                            @RequestParam(name = "size", defaultValue = "10") int size,
-                            @RequestParam(name = "sortField", defaultValue = "fechaHora") String sortField,
-                            @RequestParam(name = "sortDir", defaultValue = "asc") String sortDir,
-                            Model model) {
-
-        logger.info("Listando citas page={}, size={}, sortField={}, sortDir={}", page, size, sortField, sortDir);
-
-        if (page < 0) page = 0;
-        if (size <= 0) size = 10;
+    /* =========================
+       FORMULARIO NUEVO
+       ========================= */
+    @GetMapping("/new")
+    public String showNewForm(Model model, Locale locale) {
+        logger.info("Mostrando formulario para nueva cita");
 
         try {
-            long totalElements = citaDAO.countCitas();
-            int totalPages = (int) Math.ceil((double) totalElements / size);
-            if (totalPages > 0 && page >= totalPages) page = totalPages - 1;
+            List<MedicoDTO> medicos = medicoService.list(Pageable.unpaged()).toList();
+            model.addAttribute("cita", new CitaCreateDTO());
+            model.addAttribute("listMedicos", medicos);
+        } catch (Exception e) {
+            logger.error("Error cargando formulario de cita: {}", e.getMessage(), e);
+            model.addAttribute("errorMessage",
+                    messageSource.getMessage("msg.cita-controller.edit.error", null, locale));
+        }
 
-            List<Cita> citas = citaDAO.listCitasPage(page, size, sortField, sortDir);
-            List<CitaDTO> citasDTO = CitaMapper.toDTOList(citas);
+        return "views/cita/cita-form";
+    }
 
-            model.addAttribute("listCitas", citasDTO);
-            model.addAttribute("currentPage", page);
-            model.addAttribute("pageSize", size);
-            model.addAttribute("totalPages", totalPages);
-            model.addAttribute("totalElements", totalElements);
-            model.addAttribute("sortField", sortField);
-            model.addAttribute("sortDir", sortDir);
-            model.addAttribute("reverseSortDir", "asc".equalsIgnoreCase(sortDir) ? "desc" : "asc");
+    /* =========================
+       FORMULARIO EDICIÓN
+       ========================= */
+    @GetMapping("/edit")
+    public String showEditForm(@RequestParam("id") Long id,
+                               Model model,
+                               RedirectAttributes redirectAttributes,
+                               Locale locale) {
+        logger.info("Mostrando formulario de edición de la cita con ID {}", id);
+
+        try {
+            CitaUpdateDTO citaDTO = citaService.getForEdit(id);
+            List<MedicoDTO> medicos = medicoService.list(Pageable.unpaged()).toList();
+            model.addAttribute("cita", citaDTO);
+            model.addAttribute("listMedicos", medicos);
+        } catch (ResourceNotFoundException ex) {
+            String msg = messageSource.getMessage("msg.cita-controller.edit.notFound", new Object[]{id}, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", msg);
+            return "redirect:/citas";
+        } catch (Exception e) {
+            logger.error("Error al cargar la cita {}: {}", id, e.getMessage(), e);
+            model.addAttribute("errorMessage",
+                    messageSource.getMessage("msg.cita-controller.edit.error", null, locale));
+        }
+
+        return "views/cita/cita-form";
+    }
+
+    /* =========================
+       DETALLE
+       ========================= */
+    @GetMapping("/detail")
+    public String showDetail(@RequestParam("id") Long id,
+                             Model model,
+                             RedirectAttributes redirectAttributes,
+                             Locale locale) {
+        logger.info("Mostrando detalle de la cita con ID {}", id);
+
+        try {
+            CitaDetailDTO citaDTO = citaService.getDetail(id);
+            model.addAttribute("cita", citaDTO);
+            return "views/cita/cita-detail";
+        } catch (ResourceNotFoundException ex) {
+            String msg = messageSource.getMessage("msg.cita-controller.detail.notFound", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", msg);
+            return "redirect:/citas";
+        } catch (Exception e) {
+            logger.error("Error al obtener el detalle de la cita {}: {}", id, e.getMessage(), e);
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    messageSource.getMessage("msg.cita-controller.detail.error", null, locale));
+            return "redirect:/citas";
+        }
+    }
+
+    /* =========================
+       LISTADO
+       ========================= */
+    @GetMapping
+    public String listCitas(@PageableDefault(size = 10, sort = "fechaHora", direction = Sort.Direction.ASC) Pageable pageable,
+                            Model model) {
+        logger.info("Listando citas... page={}, size={}, sort={}",
+                pageable.getPageNumber(), pageable.getPageSize(), pageable.getSort());
+
+        try {
+            Page<CitaDTO> page = citaService.list(pageable);
+            model.addAttribute("page", page);
+
+            String sortParam = "fechaHora,asc";
+            if (page.getSort().isSorted()) {
+                Sort.Order order = page.getSort().iterator().next();
+                sortParam = order.getProperty() + "," + order.getDirection().name().toLowerCase();
+            }
+            model.addAttribute("sortParam", sortParam);
 
         } catch (Exception e) {
-            logger.error("Error al listar las citas: {}", e.getMessage());
+            logger.error("Error al listar citas: {}", e.getMessage(), e);
             model.addAttribute("errorMessage", "Error al listar las citas.");
         }
 
         return "views/cita/cita-list";
     }
 
-    // --------------------- Formulario creación ---------------------
-    @GetMapping("/new")
-    public String showNewForm(Model model) {
-        logger.info("Mostrando formulario para nueva cita.");
-
-        model.addAttribute("cita", new CitaCreateDTO());
-        model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
-        model.addAttribute("isEdit", false);
-
-        return "views/cita/cita-form";
-    }
-
-
+    /* =========================
+       INSERTAR
+       ========================= */
     @PostMapping("/insert")
     public String insertCita(@Valid @ModelAttribute("cita") CitaCreateDTO citaDTO,
                              BindingResult result,
-                             Model model,
                              RedirectAttributes redirectAttributes,
                              Locale locale) {
+        logger.info("Insertando cita con código {}", citaDTO.getCodigo());
 
-        logger.info("Insertando nueva cita con código {}", citaDTO.getCodigo());
-
-        try {
-            if (result.hasErrors()) {
-                model.addAttribute("cita", citaDTO);
-                model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
-                return "views/cita/cita-form";
-            }
-
-            // Validar código duplicado
-            if (citaDAO.existsCitaByCodigo(citaDTO.getCodigo())) {
-                String errorMessage = messageSource.getMessage("msg.cita-controller.insert.codigoExist", null, locale);
-                model.addAttribute("errorMessage", errorMessage);
-                model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
-                return "views/cita/cita-form";
-            }
-
-            Medico medico = medicoDAO.getMedicoById(citaDTO.getMedicoId());
-            if (medico == null) {
-                String errorMessage = messageSource.getMessage("msg.cita-controller.insert.medicoNotFound", null, locale);
-                model.addAttribute("errorMessage", errorMessage);
-                model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
-                return "views/cita/cita-form";
-            }
-
-            Cita cita = CitaMapper.toEntity(citaDTO, medico);
-            citaDAO.insertCita(cita);
-
-        } catch (Exception e) {
-            logger.error("Error al insertar cita: {}", e.getMessage());
-            String errorMessage = messageSource.getMessage("msg.cita-controller.insert.error", null, locale);
-            model.addAttribute("errorMessage", errorMessage);
-            model.addAttribute("cita", citaDTO);
-            model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
+        if (result.hasErrors()) {
             return "views/cita/cita-form";
         }
 
-        return "redirect:/citas";
-    }
-
-    // --------------------- Formulario edición ---------------------
-    @GetMapping("/edit")
-    public String showEditForm(@RequestParam("id") Long id, Model model) {
-        logger.info("Mostrando formulario de edición para cita con ID {}", id);
-
-        Cita cita = citaDAO.getCitaById(id);
-        if (cita == null) {
+        try {
+            citaService.create(citaDTO);
             return "redirect:/citas";
+        } catch (DuplicateResourceException ex) {
+            String errorMessage = messageSource.getMessage("msg.cita-controller.duplicate", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas/new";
+        } catch (Exception e) {
+            logger.error("Error al insertar cita {}: {}", citaDTO.getCodigo(), e.getMessage(), e);
+            String errorMessage = messageSource.getMessage("msg.cita-controller.error", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas/new";
         }
-
-        CitaUpdateDTO citaDTO = CitaMapper.toUpdateDTO(cita);
-
-        model.addAttribute("cita", citaDTO);
-        model.addAttribute("listMedicos", medicoDAO.listAllMedicos());
-        model.addAttribute("isEdit", true);
-
-        return "views/cita/cita-form";
     }
 
+    /* =========================
+       ACTUALIZAR
+       ========================= */
     @PostMapping("/update")
     public String updateCita(@Valid @ModelAttribute("cita") CitaUpdateDTO citaDTO,
                              BindingResult result,
                              RedirectAttributes redirectAttributes,
                              Locale locale) {
-
-        logger.info("Actualizando cita con ID {}", citaDTO.getIdCita());
+        logger.info("Actualizando cita con ID {}", citaDTO.getId());
 
         if (result.hasErrors()) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Formulario incorrecto");
-            return "redirect:/citas/edit?id=" + citaDTO.getIdCita();
+            return "views/cita/cita-form";
         }
 
         try {
-            if (result.hasErrors()) return "views/cita/cita-form";
-
-            if (citaDAO.existsCitaByCodigoAndNotId(citaDTO.getCodigo(), citaDTO.getIdCita())) {
-                String errorMessage = messageSource.getMessage("msg.cita-controller.update.codigoExist", null, locale);
-                redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-                return "redirect:/citas/edit?id=" + citaDTO.getIdCita();
-            }
-
-            Cita cita = citaDAO.getCitaById(citaDTO.getIdCita());
-            if (cita == null) {
-                redirectAttributes.addFlashAttribute("errorMessage", "No se encontró la cita.");
-                return "redirect:/citas";
-            }
-
-            Medico medico = null;
-
-            if (citaDTO.getMedicoId() != null) {
-                medico = medicoDAO.getMedicoById(citaDTO.getMedicoId());
-                if (medico == null) {
-                    redirectAttributes.addFlashAttribute("errorMessage", "No se encontró el médico asociado.");
-                    return "redirect:/citas";
-                }
-            }
-
-
-            CitaMapper.copyToExistingEntity(citaDTO, cita, medico);
-            citaDAO.updateCita(cita);
-
+            citaService.update(citaDTO);
+            return "redirect:/citas";
+        } catch (DuplicateResourceException ex) {
+            String errorMessage = messageSource.getMessage("msg.cita-controller.duplicate", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas/edit?id=" + citaDTO.getId();
+        } catch (ResourceNotFoundException ex) {
+            String errorMessage = messageSource.getMessage("msg.cita-controller.detail.notFound", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas";
         } catch (Exception e) {
-            logger.error("Error al actualizar cita con ID {}: {}", citaDTO.getIdCita(), e.getMessage());
-            redirectAttributes.addFlashAttribute("errorMessage", "Error al actualizar la cita.");
+            logger.error("Error al actualizar cita {}: {}", citaDTO.getId(), e.getMessage(), e);
+            String errorMessage = messageSource.getMessage("msg.cita-controller.error", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas/edit?id=" + citaDTO.getId();
         }
-
-        return "redirect:/citas";
     }
 
-    // --------------------- Eliminación ---------------------
+    /* =========================
+       ELIMINAR
+       ========================= */
     @PostMapping("/delete")
-    public String deleteCita(@RequestParam("id") Long id, RedirectAttributes redirectAttributes) {
-        logger.info("Eliminando cita con ID {}", id);
-        citaDAO.deleteCita(id);
-        return "redirect:/citas";
-    }
-
-    // --------------------- Detalle ---------------------
-    @GetMapping("/detail")
-    public String showDetail(@RequestParam("id") Long id,
-                             Model model,
+    public String deleteCita(@RequestParam("id") Long id,
                              RedirectAttributes redirectAttributes,
                              Locale locale) {
-
-        logger.info("Mostrando detalle de la cita con ID {}", id);
+        logger.info("Eliminando cita con ID {}", id);
 
         try {
-            Cita cita = citaDAO.getCitaById(id);
-            if (cita == null) {
-                String msg = messageSource.getMessage("msg.cita-controller.detail.notFound", null, locale);
-                redirectAttributes.addFlashAttribute("errorMessage", msg);
-                return "redirect:/citas";
-            }
-
-            CitaDetailDTO citaDTO = CitaMapper.toDetailDTO(cita);
-            model.addAttribute("cita", citaDTO);
-            return "views/cita/cita-detail";
-
+            citaService.delete(id);
+            return "redirect:/citas";
+        } catch (ResourceNotFoundException ex) {
+            String errorMessage = messageSource.getMessage("msg.cita-controller.detail.notFound", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
+            return "redirect:/citas";
         } catch (Exception e) {
-            logger.error("Error al obtener detalle de la cita {}: {}", id, e.getMessage());
-            redirectAttributes.addFlashAttribute("errorMessage", "Error al obtener detalle de la cita.");
+            logger.error("Error al eliminar cita {}: {}", id, e.getMessage(), e);
+            String errorMessage = messageSource.getMessage("msg.cita-controller.delete.error", null, locale);
+            redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
             return "redirect:/citas";
         }
     }

@@ -1,24 +1,24 @@
 package org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.dtos;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-import java.time.LocalDate;
-
+/**
+ * DTO básico para mostrar técnicos en listados.
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class MedicoDTO {
 
-    private Long idUsuario;
+    private Long id;
     private String nombre;
     private String apellidos;
     private String email;
     private String telefono;
-    private Boolean activo;
+    private boolean activo;
     private String dni;
-    private LocalDate fechaNacimiento;
+    private String fechaNacimiento;
     private String direccion;
     private String localidad;
     private String provincia;

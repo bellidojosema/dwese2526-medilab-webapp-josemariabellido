@@ -1,44 +1,122 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head (#{msg.medico.detail.title})}"></head>
+<head th:replace="~{fragments/head :: head ('Medilab - Técnico Detail')}"></head>
+
 <body class="d-flex flex-column h-100">
 
+<!-- Header -->
 <header th:replace="~{fragments/header :: header}"></header>
 
 <main class="form-page">
     <div class="form-card">
 
-        <h1 th:text="${medico.nombre + ' ' + medico.apellidos}"></h1>
+        <!-- Título -->
+        <h1>
+            <span th:text="#{msg.medico-detail.title}"></span>
+            <span th:text="${medico.nombre} + ' ' + ${medico.apellidos}"></span>
+        </h1>
 
-        <dl class="row mt-3">
-            <dt class="col-sm-4" th:text="#{msg.medico.field.email}">Email</dt>
-            <dd class="col-sm-8" th:text="${medico.email}"></dd>
+        <!-- Datos del técnico -->
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.medico-detail.section.medicoData}"></h2>
 
-            <dt class="col-sm-4" th:text="#{msg.medico.field.telefono}">Teléfono</dt>
-            <dd class="col-sm-8" th:text="${medico.telefono}"></dd>
+            <dl class="row">
 
-            <dt class="col-sm-4" th:text="#{msg.medico.field.dni}">DNI</dt>
-            <dd class="col-sm-8" th:text="${medico.dni}"></dd>
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.id}"></dt>
+                <dd class="col-sm-9" th:text="${medico.id}"></dd>
 
-            <dt class="col-sm-4" th:text="#{msg.medico.field.fechaNacimiento}">Fecha nacimiento</dt>
-            <dd class="col-sm-8" th:text="${medico.fechaNacimiento}"></dd>
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.nombre}"></dt>
+                <dd class="col-sm-9" th:text="${medico.nombre}"></dd>
 
-            <dt class="col-sm-4" th:text="#{msg.medico.field.direccion}">Dirección</dt>
-            <dd class="col-sm-8"
-                th:text="${medico.direccion + ', ' + medico.localidad + ' (' + medico.provincia + ')'}">
-            </dd>
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.apellidos}"></dt>
+                <dd class="col-sm-9" th:text="${medico.apellidos}"></dd>
 
-            <dt class="col-sm-4" th:text="#{msg.medico.field.activo}">Activo</dt>
-            <dd class="col-sm-8" th:text="${medico.activo} ? #{msg.boolean.yes} : #{msg.boolean.no}"></dd>
-        </dl>
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.email}"></dt>
+                <dd class="col-sm-9" th:text="${medico.email}"></dd>
 
-        <a th:href="@{/medicos}" class="btn btn-secondary mt-3" th:text="#{msg.btn.back}">Volver al listado</a>
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.telefono}"></dt>
+                <dd class="col-sm-9" th:text="${medico.telefono}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.activo}"></dt>
+                <dd class="col-sm-9">
+                    <span th:text="${medico.activo} ? #{msg.medico-detail.active.yes} : #{msg.medico-detail.active.no}"></span>
+                </dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.dni}"></dt>
+                <dd class="col-sm-9" th:text="${medico.dni}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.fechaNacimiento}"></dt>
+                <dd class="col-sm-9" th:text="${medico.fechaNacimiento}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.direccion}"></dt>
+                <dd class="col-sm-9" th:text="${medico.direccion}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.localidad}"></dt>
+                <dd class="col-sm-9" th:text="${medico.localidad}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.medico-detail.field.provincia}"></dt>
+                <dd class="col-sm-9" th:text="${medico.provincia}"></dd>
+
+            </dl>
+        </div>
+
+
+        <!-- Citas del técnico -->
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.medico-detail.section.citas}"></h2>
+
+            <!-- Estado vacío -->
+            <div class="alert alert-info"
+                 th:if="${#lists.isEmpty(medico.citas)}"
+                 th:text="#{msg.medico-detail.citas.empty}">
+            </div>
+        </div>
+
+        <!-- Tabla de citas (solo si existen) -->
+        <div th:if="${medico != null and !#lists.isEmpty(medico.citas)}" class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                <tr>
+                    <th scope="col" th:text="#{msg.cita.col.id}">ID</th>
+                    <th scope="col" th:text="#{msg.cita.col.fechaHora}">Fecha y Hora</th>
+                    <th scope="col" th:text="#{msg.cita.col.tipoPrueba}">Tipo de Prueba</th>
+                    <th scope="col" th:text="#{msg.cita.col.estado}">Estado</th>
+                    <th scope="col" class="text-end" th:text="#{msg.cita.col.actions}">Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="cita : ${medico.citas}">
+                    <td th:text="${cita.id}"></td>
+                    <td th:text="${cita.fechaHora}"></td>
+                    <td th:text="${cita.tipoPrueba}"></td>
+                    <td th:text="${cita.estadoCita}"></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary"
+                           th:href="@{/citas/detail(id=${cita.id})}"
+                           th:text="#{msg.cita.viewDetail}">
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botón volver -->
+        <div class="mt-4">
+            <a class="btn btn-secondary"
+               th:href="@{/medicos}"
+               th:text="#{msg.medico-detail.action.back}">
+            </a>
+        </div>
 
     </div>
 </main>
 
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-<div th:replace="~{fragments/scripts :: scripts}"></div>
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<div th:replace="fragments/scripts :: scripts"></div>
 
 </body>
 </html>

@@ -1,92 +1,218 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head (#{msg.medico.title.list})}"></head>
+<head th:replace="fragments/head :: head ('MediLab - Técnicos List')"></head>
+
 <body class="d-flex flex-column h-100">
 
-<header th:replace="~{fragments/header :: header}"></header>
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
 
+<!-- Contenido principal -->
 <main class="list-page">
     <div class="list-card">
 
-        <h1 th:text="#{msg.medico.title.list}">Lista de Médicos</h1>
+        <br><br>
+        <!-- Título -->
+        <h1 th:text="#{msg.medico-list.title}">Listado de Medicos</h1>
 
-        <a th:href="@{/medicos/new}"
-           class="btn btn-success mb-3"
-           th:text="#{msg.medico.add}">
-            Añadir Médico
+        <!-- Botón agregar nuevo técnico -->
+        <a th:href="@{/medicos/new}" class="btn btn-success mb-3">
+            <i class="bi bi-person-plus-fill me-2"></i>
+            <span th:text="#{msg.medico-list.add}">Agregar Nuevo Medicos</span>
         </a>
 
-        <div th:if="${errorMessage}"
-             class="alert alert-danger"
-             th:text="${errorMessage}">
-        </div>
+        <!-- Mensaje de error -->
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
 
         <div class="table-responsive">
-            <table class="table table-bordered table-striped">
+            <!-- Tabla de técnicos -->
+            <table class="table table-bordered table-striped mt-3">
                 <thead>
                 <tr>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='idUsuario', sortDir=${sortField == 'idUsuario' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.id}">ID</span>
-                            <span th:if="${sortField == 'idUsuario'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+                    <!-- ID -->
+                    <th th:with="
+                        order=${page.sort.getOrderFor('id')},
+                        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'id,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.id}"></span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='nombre', sortDir=${sortField == 'nombre' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.nombre}">Nombre</span>
-                            <span th:if="${sortField == 'nombre'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+
+                    <!-- Nombre -->
+                    <th th:with="
+                            order=${page.sort.getOrderFor('nombre')},
+                            dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                            nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'nombre,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.nombre}">Nombre</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='apellidos', sortDir=${sortField == 'apellidos' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.apellidos}">Apellidos</span>
-                            <span th:if="${sortField == 'apellidos'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+
+
+                    <!-- Apellidos -->
+                    <th th:with="
+                            order=${page.sort.getOrderFor('apellidos')},
+                            dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                            nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'apellidos,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.apellidos}">Apellidos</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='email', sortDir=${sortField == 'email' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.email}">Email</span>
-                            <span th:if="${sortField == 'email'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+
+                    <!-- Email -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('email')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'email,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.email}">Email</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='telefono', sortDir=${sortField == 'telefono' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.telefono}">Teléfono</span>
-                            <span th:if="${sortField == 'telefono'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+
+                    <!-- Teléfono -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('telefono')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'telefono,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.telefono}">Teléfono</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th>
-                        <a th:href="@{/medicos(page=0, sortField='activo', sortDir=${sortField == 'activo' ? reverseSortDir : 'asc'})}">
-                            <span th:text="#{msg.medico.field.activo}">Activo</span>
-                            <span th:if="${sortField == 'activo'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+
+                    <!-- Activo -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('activo')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'activo,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.activo}">Activo</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
                         </a>
                     </th>
-                    <th><span th:text="#{msg.medico.field.actions}">Acciones</span></th>
+
+                    <!-- DNI -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('dni')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'dni,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.dni}">DNI</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                        </a>
+                    </th>
+
+                    <!-- Fecha Nacimiento -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('fechaNacimiento')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'fechaNacimiento,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.fechaNacimiento}">Fecha Nacimiento</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                        </a>
+                    </th>
+
+                    <!-- Dirección -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('direccion')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'direccion,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.direccion}">Dirección</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                        </a>
+                    </th>
+
+                    <!-- Localidad -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('localidad')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'localidad,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.localidad}">Localidad</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                        </a>
+                    </th>
+
+                    <!-- Provincia -->
+                    <th th:with="
+        order=${page.sort.getOrderFor('provincia')},
+        dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+        nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                        <a class="text-decoration-none"
+                           th:href="@{/medicos(page=${page.number}, size=${page.size}, sort=${'provincia,' + nextDir})}">
+                            <span th:text="#{msg.medico-list.provincia}">Provincia</span>
+                            <span class="ms-1" th:if="${order != null}"
+                                  th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                        </a>
+                    </th>
+
+
+                    <!-- Acciones -->
+                    <th th:text="#{msg.medico-list.actions}">Acciones</th>
                 </tr>
                 </thead>
 
-
                 <tbody>
-                <tr th:each="medico : ${listMedicos}">
-                    <td th:text="${medico.idUsuario}"></td>
+                <tr th:each="medico : ${page.content}">
+                    <td th:text="${medico.id}"></td>
                     <td th:text="${medico.nombre}"></td>
                     <td th:text="${medico.apellidos}"></td>
                     <td th:text="${medico.email}"></td>
                     <td th:text="${medico.telefono}"></td>
-                    <td th:text="${medico.activo} ? #{msg.boolean.yes} : #{msg.boolean.no}"></td>
+                    <td><span th:text="${medico.activo} ? 'Sí' : 'No'"></span></td>
+                    <td th:text="${medico.dni}"></td>
+                    <td th:text="${medico.fechaNacimiento}"></td>
+                    <td th:text="${medico.direccion}"></td>
+                    <td th:text="${medico.localidad}"></td>
+                    <td th:text="${medico.provincia}"></td>
                     <td>
-                        <a th:href="@{/medicos/detail(id=${medico.idUsuario})}"
-                           class="btn btn-outline-secondary btn-sm"
-                           th:text="#{msg.btn.view}">Ver</a>
-                        <a th:href="@{/medicos/edit(id=${medico.idUsuario})}"
-                           class="btn btn-primary btn-sm"
-                           th:text="#{msg.btn.edit}">Editar</a>
+                        <!-- Ver detalles -->
+                        <a th:href="@{/medicos/detail(id=${medico.id})}"
+                           class="btn btn-outline-secondary btn-sm me-1"
+                           th:text="#{msg.medico-list.viewDetail}">Ver</a>
+
+                        <!-- Editar -->
+                        <a th:href="@{/medicos/edit(id=${medico.id})}"
+                           class="btn btn-primary btn-sm me-1"
+                           th:text="#{msg.medico-list.edit}">Editar</a>
+
+                        <!-- Eliminar -->
                         <form th:action="@{/medicos/delete}" method="post" class="d-inline">
-                            <input type="hidden" name="id" th:value="${medico.idUsuario}">
-                            <button type="submit"
-                                    class="btn btn-danger btn-sm"
-                                    th:onclick="|return confirm('#{msg.medico.delete.confirm}');|"
-                                    th:text="#{msg.btn.delete}">Eliminar</button>
+                            <input type="hidden" name="id" th:value="${medico.id}"/>
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    th:onclick="|return confirm('#{msg.medico-list.confirm}');|"
+                                    th:text="#{msg.medico-list.delete}">Eliminar
+                            </button>
                         </form>
                     </td>
                 </tr>
@@ -94,21 +220,28 @@
             </table>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mt-3" th:if="${totalPages > 0}">
+        <!-- Paginación -->
+        <div class="d-flex justify-content-between align-items-center mt-3"
+             th:if="${totalPages > 0}">
+
+            <!-- Info de página -->
             <div>
-                <span th:text="#{msg.pagination.info(${currentPage} + 1, ${totalPages}, ${totalElements})}"></span>
+                <span th:text="#{msg.pagination.info(${currentPage} + 1, ${totalPages}, ${totalElements})}">
+                    Página X de Y (N registros)
+                </span>
             </div>
 
+            <!-- Controles de paginación -->
             <nav th:aria-label="#{msg.pagination.aria.label}">
                 <ul class="pagination mb-0">
+                    <!-- Anterior -->
                     <li class="page-item" th:classappend="${currentPage == 0} ? ' disabled'">
                         <a class="page-link"
-                           th:href="@{/citas(page=${currentPage - 1}, size=${pageSize}, sortField=${sortField}, sortDir=${sortDir})}"
-                           th:aria-label="#{msg.pagination.prev}">
-                            <span aria-hidden="true">&laquo;</span>
-                        </a>
+                           th:href="@{/medicos(page=${currentPage - 1}, size=${pageSize}, sortField=${sortField}, sortDir=${sortDir})}"
+                           th:aria-label="#{msg.pagination.prev}">&laquo;</a>
                     </li>
 
+                    <!-- Números de página -->
                     <li class="page-item"
                         th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
                         th:classappend="${i} == ${currentPage} ? ' active'">
@@ -117,28 +250,26 @@
                            th:href="@{/medicos(page=${i}, size=${pageSize}, sortField=${sortField}, sortDir=${sortDir})}"></a>
                     </li>
 
+                    <!-- Siguiente -->
                     <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? ' disabled'">
                         <a class="page-link"
-                           th:href="@{/citas(page=${currentPage + 1}, size=${pageSize}, sortField=${sortField}, sortDir=${sortDir})}"
-                           th:aria-label="#{msg.pagination.next}">
-                            <span aria-hidden="true">&raquo;</span>
-                        </a>
+                           th:href="@{/medicos(page=${currentPage + 1}, size=${pageSize}, sortField=${sortField}, sortDir=${sortDir})}"
+                           th:aria-label="#{msg.pagination.next}">&raquo;</a>
                     </li>
                 </ul>
             </nav>
         </div>
 
-        <a th:href="@{/}"
-           class="btn btn-secondary mt-3"
-           th:text="#{msg.btn.back}">
-            Volver al inicio
-        </a>
+        <!-- Volver -->
+        <a th:href="@{/}" class="btn btn-secondary" th:text="#{msg.medico-list.returnback}">Volver al inicio</a>
 
     </div>
 </main>
 
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-<div th:replace="~{fragments/scripts :: scripts}"></div>
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<div th:replace="fragments/scripts :: scripts"></div>
 
 </body>
 </html>

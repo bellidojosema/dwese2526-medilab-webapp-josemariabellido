@@ -6,22 +6,28 @@ import org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabel
 
 import java.util.List;
 
+/**
+ * Mapper entre la entidad {@link Cita} y sus distintos DTOs.
+ * Implementación manual sin frameworks de mapeo.
+ */
 public class CitaMapper {
 
-    // --------------------- DTO básico ---------------------
+    // ------------------------------------
+    // Entity -> DTO (listado)
+    // ------------------------------------
+
     public static CitaDTO toDTO(Cita entity) {
         if (entity == null) return null;
 
         CitaDTO dto = new CitaDTO();
-        dto.setIdCita(entity.getIdCita());
+        dto.setId(entity.getId());
         dto.setCodigo(entity.getCodigo());
         dto.setFechaHora(entity.getFechaHora());
         dto.setTipoPrueba(entity.getTipoPrueba());
+        dto.setEstadoCita(entity.getEstado());
 
-        Medico medico = entity.getMedico();
-        if (medico != null) {
-            dto.setMedicoId(medico.getIdUsuario());
-            dto.setMedicoNombreCompleto(medico.getNombre() + " " + medico.getApellidos());
+        if (entity.getMedico() != null) {
+            dto.setMedicoNombre(entity.getMedico().getNombre());
         }
 
         return dto;
@@ -29,79 +35,113 @@ public class CitaMapper {
 
     public static List<CitaDTO> toDTOList(List<Cita> entities) {
         if (entities == null) return List.of();
-        return entities.stream().map(CitaMapper::toDTO).toList();
+        return entities.stream()
+                .map(CitaMapper::toDTO)
+                .toList();
     }
 
-    // --------------------- DTO detalle ---------------------
+    // -----------------------------------------
+    // Entity -> DTO (detalle)
+    // -----------------------------------------
+
     public static CitaDetailDTO toDetailDTO(Cita entity) {
         if (entity == null) return null;
 
         CitaDetailDTO dto = new CitaDetailDTO();
-        dto.setIdCita(entity.getIdCita());
+        dto.setId(entity.getId());
         dto.setCodigo(entity.getCodigo());
         dto.setFechaHora(entity.getFechaHora());
         dto.setTipoPrueba(entity.getTipoPrueba());
+        dto.setEstadoCita(entity.getEstado());
 
-        Medico medico = entity.getMedico();
-        if (medico != null) {
-            dto.setMedicoId(medico.getIdUsuario());
-            dto.setMedicoNombre(medico.getNombre());
-            dto.setMedicoApellidos(medico.getApellidos());
+        if (entity.getMedico() != null) {
+            dto.setMedico(MedicoMapper.toDTO(entity.getMedico()));
         }
 
         return dto;
     }
 
-    // --------------------- DTO creación ---------------------
-    public static Cita toEntity(CitaCreateDTO dto, Medico medico) {
+    // -----------------------------------------
+    // Entity -> DTO (edición)
+    // -----------------------------------------
+
+    public static CitaUpdateDTO toUpdateDTO(Cita entity) {
+        if (entity == null) return null;
+
+        CitaUpdateDTO dto = new CitaUpdateDTO();
+        dto.setId(entity.getId());
+        dto.setCodigo(entity.getCodigo());
+        dto.setFechaHora(entity.getFechaHora());
+        dto.setTipoPrueba(entity.getTipoPrueba());
+        dto.setEstadoCita(entity.getEstado());
+
+        if (entity.getMedico() != null) {
+            dto.setMedicoId(entity.getMedico().getId());
+        }
+
+        return dto;
+    }
+
+    // ----------------------------------------------------
+    // DTO -> Entity
+    // ----------------------------------------------------
+
+    /**
+     * Crea una nueva entidad {@link Cita} a partir de un {@link CitaCreateDTO}.
+     * El ID se deja a null para que lo genere la base de datos.
+     */
+    public static Cita toEntity(CitaCreateDTO dto) {
         if (dto == null) return null;
 
         Cita entity = new Cita();
         entity.setCodigo(dto.getCodigo());
         entity.setFechaHora(dto.getFechaHora());
         entity.setTipoPrueba(dto.getTipoPrueba());
-        entity.setMedico(medico); // establecemos la relación ManyToOne
+        entity.setEstado(dto.getEstadoCita());
+
+        Medico medico = new Medico();
+        medico.setId(dto.getMedicoId());
+        entity.setMedico(medico);
 
         return entity;
     }
 
-    // --------------------- DTO actualización ---------------------
-    public static CitaUpdateDTO toUpdateDTO(Cita entity) {
-        if (entity == null) return null;
+    /**
+     * Crea una entidad {@link Cita} a partir de un {@link CitaUpdateDTO}.
+     * Útil para updates por reemplazo completo.
+     */
+    public static Cita toEntity(CitaUpdateDTO dto) {
+        if (dto == null) return null;
 
-        CitaUpdateDTO dto = new CitaUpdateDTO();
-        dto.setIdCita(entity.getIdCita());
-        dto.setCodigo(entity.getCodigo());
-        dto.setFechaHora(entity.getFechaHora());
-        dto.setTipoPrueba(entity.getTipoPrueba());
+        Cita entity = new Cita();
+        entity.setId(dto.getId());
+        entity.setCodigo(dto.getCodigo());
+        entity.setFechaHora(dto.getFechaHora());
+        entity.setTipoPrueba(dto.getTipoPrueba());
+        entity.setEstado(dto.getEstadoCita());
 
-        Medico medico = entity.getMedico();
-        if (medico != null) {
-            dto.setMedicoId(medico.getIdUsuario());
-        }
+        Medico medico = new Medico();
+        medico.setId(dto.getMedicoId());
+        entity.setMedico(medico);
 
-        return dto;
+        return entity;
     }
 
-    public static void copyToExistingEntity(CitaUpdateDTO dto, Cita entity, Medico medico) {
+    /**
+     * Copia los campos editables desde un {@link CitaUpdateDTO}
+     * a una entidad {@link Cita} ya existente.
+     * Recomendado para mantener el contexto de persistencia JPA.
+     */
+    public static void copyToExistingEntity(CitaUpdateDTO dto, Cita entity) {
         if (dto == null || entity == null) return;
 
         entity.setCodigo(dto.getCodigo());
         entity.setFechaHora(dto.getFechaHora());
         entity.setTipoPrueba(dto.getTipoPrueba());
-        entity.setMedico(medico); // actualizamos la relación ManyToOne
-    }
+        entity.setEstado(dto.getEstadoCita());
 
-    public static Cita toEntity(CitaUpdateDTO dto, Medico medico) {
-        if (dto == null) return null;
-
-        Cita entity = new Cita();
-        entity.setIdCita(dto.getIdCita());
-        entity.setCodigo(dto.getCodigo());
-        entity.setFechaHora(dto.getFechaHora());
-        entity.setTipoPrueba(dto.getTipoPrueba());
+        Medico medico = new Medico();
+        medico.setId(dto.getMedicoId());
         entity.setMedico(medico);
-
-        return entity;
     }
 }

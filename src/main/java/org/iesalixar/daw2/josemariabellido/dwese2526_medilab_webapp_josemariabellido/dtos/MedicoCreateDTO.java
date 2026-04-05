@@ -1,56 +1,59 @@
 package org.iesalixar.daw2.josemariabellido.dwese2526_medilab_webapp_josemariabellido.dtos;
 
+import jakarta.validation.constraints.*;
+import lombok.*;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-import java.time.LocalDate;
-
+/**
+ * DTO para crear medicos.
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class MedicoCreateDTO {
 
-    private Long idUsuario; // <-- SOLO para Thymeleaf
+    // Siempre null en creación
+    private Long id;
 
-    @NotEmpty(message = "El nombre es obligatorio")
-    @Size(max = 50)
+    @NotBlank(message = "{msg.medico.nombre.notEmpty}")
+    @Size(max = 100, message = "{msg.medico.nombre.size}")
     private String nombre;
 
-    @NotEmpty(message = "Los apellidos son obligatorios")
-    @Size(max = 100)
+    @NotBlank(message = "{msg.medico.apellidos.notEmpty}")
+    @Size(max = 150, message = "{msg.medico.apellidos.size}")
     private String apellidos;
 
-    @NotEmpty(message = "El email es obligatorio")
-    @Email(message = "Email no válido")
-    @Size(max = 100)
+    @NotBlank(message = "{msg.medico.email.notEmpty}")
+    @Email(message = "{msg.medico.email.valid}")
+    @Size(max = 150, message = "{msg.medico.email.size}")
     private String email;
 
-    @NotEmpty(message = "La contraseña es obligatoria")
-    @Size(max = 255)
+    @NotBlank(message = "{msg.medico.contrasena.notEmpty}")
+    @Size(min = 6, max = 255, message = "{msg.medico.contrasena.size}")
     private String contrasena;
 
-    @Size(max = 20)
+    @NotBlank(message = "{msg.medico.telefono.notEmpty}")
+    @Size(max = 20, message = "{msg.medico.telefono.size}")
     private String telefono;
 
-    private Boolean activo = true;
+    private boolean activo;
 
-    @NotEmpty(message = "El DNI es obligatorio")
-    @Size(max = 20)
+    @NotBlank(message = "{msg.medico.dni.notEmpty}")
+    @Size(max = 20, message = "{msg.medico.dni.size}")
     private String dni;
 
-    private LocalDate fechaNacimiento;
+    @NotBlank(message = "{msg.medico.fechaNacimiento.notEmpty}")
+    private String fechaNacimiento;
 
-    @Size(max = 150)
+    @NotBlank(message = "{msg.medico.direccion.notEmpty}")
+    @Size(max = 255, message = "{msg.medico.direccion.size}")
     private String direccion;
 
-    @Size(max = 50)
+    @NotBlank(message = "{msg.medico.localidad.notEmpty}")
+    @Size(max = 100, message = "{msg.medico.localidad.size}")
     private String localidad;
 
-    @Size(max = 50)
+    @NotBlank(message = "{msg.medico.provincia.notEmpty}")
+    @Size(max = 100, message = "{msg.medico.provincia.size}")
     private String provincia;
 }

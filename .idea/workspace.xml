@@ -4,7 +4,150 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1073991f-648a-47c1-b163-88e5d9b105fb" name="Changes" comment="" />
+    <list default="true" id="1073991f-648a-47c1-b163-88e5d9b105fb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/LoginController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/PasswordResetController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/UserController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/UserProfileController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/PasswordResetDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/PasswordResetRequestDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/UserCreateDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/UserDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/UserDetailDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/UserProfileFormDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/UserUpdateDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/PasswordResetToken.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Role.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/User.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/UserProfile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/exceptions/DuplicateResourceException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/exceptions/InvalidFileException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/exceptions/ResourceNotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/handlers/CustomOAuth2FailureHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/handlers/CustomOAuth2SuccessHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/UserMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/UserProfileMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/CitaRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/MedicoRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/PasswordResetTokenRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/RoleRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/UserProfileRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/repositories/UserRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/AppUrlService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/AppUrlServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/CitaService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/CitaServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/CustomUserDetailsService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/FileStorageService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/MailService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/MailServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/MedicoService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/MedicoServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/PasswordResetService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/PasswordResetServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/UserProfileService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/UserProfileServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/UserService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/services/UserServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/error/403.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/error/404.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/error/500.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/mail/password-reset.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/mail/password-reset.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/reset-password/reset-password.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/user-profile/user-profile-form.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/user/user-detail.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/user/user-form.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/views/user/user-list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/CitaControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" afterPath="$PROJECT_DIR$/mvnw" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/config/LocaleConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/config/LocaleConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/CitaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/CitaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/MedicoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/MedicoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/CitaDAO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/CitaDAOImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/MedicoDAO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/MedicoDAOImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaCreateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaCreateDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDetailDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDetailDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaUpdateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaUpdateDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoCreateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoCreateDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDetailDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDetailDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoUpdateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoUpdateDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Cita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Cita.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Medico.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Medico.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/CitaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/CitaMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/MedicoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/MedicoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/data.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/messages_en.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/messages_en.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/messages_es.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/messages_es.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/fragments/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/fragments/header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-form.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-form.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-list.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/cita/cita-list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-form.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-form.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-list.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/medico/medico-list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/data.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/login/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages_en.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages_es.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/Dwese2526MedilabWebappJosemariabellidoApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/config/LocaleConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/CitaController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/HomeController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/controllers/MedicoController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/CitaDAO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/CitaDAOImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/MedicoDAO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/daos/MedicoDAOImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaDetailDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/CitaUpdateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoCreateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoDetailDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/dtos/MedicoUpdateDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Cita.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/entities/Medico.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/CitaMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/iesalixar/daw2/josemariabellido/dwese2526_medilab_webapp_josemariabellido/mappers/MedicoMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/schema.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/css/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/images/avatar.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/images/logo.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/js/scripts.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/views/reset-password/forgot-password.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/fragments/footer.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/fragments/head.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/fragments/header.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/fragments/scripts.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/cita/cita-detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/cita/cita-form.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/cita/cita-list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/medico/medico-detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/medico/medico-form.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/views/medico/medico-list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/dwese2526-medilab-webapp-josemariabellido-0.0.1-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/dwese2526-medilab-webapp-josemariabellido-0.0.1-SNAPSHOT.jar.original" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -36,28 +179,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "Spring Boot.Dwese2526MedilabWebappJosemariabellidoApplication.executor": "Run",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Josema/Videos/dwese2526-medilab-webapp-josemariabellido/dwese2526-medilab-webapp-josemariabellido",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "vcs.Git",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.Dwese2526MedilabWebappJosemariabellidoApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;refactor-service-layer&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/josema/Desktop/dwese2526-ticket-logger-webapp-josemariabellidocarrasco-2-&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/templates" />
+      <recent name="$PROJECT_DIR$/src/main/resources/templates/views" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="Dwese2526MedilabWebappJosemariabellidoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
@@ -85,6 +237,10 @@
       <updated>1765730128471</updated>
       <workItem from="1765730129577" duration="10987000" />
       <workItem from="1765741205388" duration="11001000" />
+      <workItem from="1775150928163" duration="941000" />
+      <workItem from="1775152205672" duration="1869000" />
+      <workItem from="1775248363920" duration="22270000" />
+      <workItem from="1775353150166" duration="1698000" />
     </task>
     <servers />
   </component>
